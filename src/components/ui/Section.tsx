@@ -1,4 +1,5 @@
 import { Reveal } from "./Reveal";
+import { Words } from "./Words";
 
 export function Section({ id, tone = "cream", children, className = "" }: { id?: string; tone?: "cream" | "white" | "forest" | "mint" | "sand"; children: React.ReactNode; className?: string }) {
   const tones = {
@@ -23,7 +24,7 @@ export function Heading({ eyebrow, title, lead, dark, align = "left", className 
           <span className={`h-px w-8 ${dark ? "bg-leaf" : "bg-forest-3"}`} />{eyebrow}
         </p>
       )}
-      <h2 className={`text-balance text-3xl font-bold leading-[1.1] sm:text-5xl ${dark ? "text-white" : "text-forest"}`}>{title}</h2>
+      <h2 className={`text-balance text-3xl font-bold leading-[1.1] sm:text-5xl ${dark ? "text-white" : "text-forest"}`}>{typeof title === "string" ? <Words text={title} /> : title}</h2>
       {lead && <p className={`mt-5 text-lg leading-relaxed ${dark ? "text-white/75" : "text-muted"}`}>{lead}</p>}
     </Reveal>
   );

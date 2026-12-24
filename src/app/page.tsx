@@ -1,4 +1,6 @@
 import { Header } from "@/components/Header";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { PhotoMarquee } from "@/components/ui/PhotoMarquee";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { Hero } from "@/components/sections/Hero";
@@ -24,6 +26,7 @@ export default async function Home() {
   const metrics = await loadMetrics();
   return (
     <>
+      <ScrollProgress />
       <Header />
       <main id="conteudo">
         <Hero />
@@ -35,6 +38,7 @@ export default async function Home() {
         <Biodigester />
         <LivingLab />
         <Schools />
+        <PhotoMarquee />
         <Editions />
         <Gallery />
         <Press />
