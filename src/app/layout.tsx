@@ -15,7 +15,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: { type: "website", locale: "pt_BR", siteName: "Escolas do Futuro", title, description, url: "/", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Escolas do Futuro: estudantes ao lado do biodigestor" }] },
   twitter: { card: "summary_large_image", title, description, images: ["/og.jpg"] },
-  icons: { icon: "/brand/icon.png", apple: "/brand/icon.png" },
 };
 export const viewport: Viewport = { themeColor: "#123828", width: "device-width", initialScale: 1 };
 
