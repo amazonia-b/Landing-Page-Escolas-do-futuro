@@ -38,6 +38,16 @@ export function Territory() {
                   <motion.path key={k} d={MUNICIPALITY_PATHS[k]} onClick={() => setSel(k)} animate={{ fill: sel === k ? "#5eba64" : "#2f7a55" }} transition={{ duration: 0.4 }}
                     stroke="#0f2f21" strokeWidth="0.8" strokeLinejoin="round" className="cursor-pointer" />
                 ))}
+                {(Object.keys(CITY_POINTS) as CityKey[]).filter((k) => k !== "manaus").map((k) => {
+                  const a = CITY_POINTS.manaus, b = CITY_POINTS[k];
+                  const d = `M${a.x} ${a.y} Q${(a.x + b.x) / 2} ${Math.min(a.y, b.y) - 22} ${b.x} ${b.y}`;
+                  return (
+                    <g key={"r" + k} pointerEvents="none">
+                      <motion.path d={d} fill="none" stroke="#ffb224" strokeWidth="0.9" strokeDasharray="2.5 2.5" strokeLinecap="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.6, delay: 0.5, ease: "easeInOut" }} />
+                      <circle r="1.6" fill="#fff"><animateMotion dur="3.2s" repeatCount="indefinite" path={d} /></circle>
+                    </g>
+                  );
+                })}
                 {(Object.keys(CITY_POINTS) as CityKey[]).map((k) => {
                   const p = CITY_POINTS[k]; const l = LABEL[k]; const on = sel === k;
                   const name = CITIES.find((c) => c.key === k)!.name;

@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Section, Heading, ExtLink } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Photo } from "@/components/ui/Photo";
+import { Parallax } from "@/components/ui/Parallax";
 import { Icon } from "@/components/ui/Icon";
 import { BIO_STEPS, FABRICANTE_DOCS } from "@/content/data";
 
@@ -96,9 +97,9 @@ export function Biodigester() {
 
         <Reveal delay={0.1}>
           <div className="grid grid-cols-2 gap-3">
-            <div className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-3xl shadow-card"><Photo src="eneva/12" alt="Biodigestor instalado ao lado do reservatório de biofertilizante" fill sizes="(min-width:1024px) 40vw, 100vw" /></div>
-            <div className="relative aspect-square overflow-hidden rounded-3xl shadow-card"><Photo src="eneva/05" alt="Biodigestor HomeBiogas com funil de alimentação" fill sizes="25vw" /></div>
-            <div className="relative aspect-square overflow-hidden rounded-3xl shadow-card"><Photo src="eneva/08" alt="Torneira de saída do biofertilizante" fill sizes="25vw" /></div>
+            <div className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-3xl shadow-card"><Parallax amount={6}><Photo src="eneva/12" alt="Biodigestor instalado ao lado do reservatório de biofertilizante" fill sizes="(min-width:1024px) 40vw, 100vw" /></Parallax></div>
+            <div className="relative aspect-square overflow-hidden rounded-3xl shadow-card"><Parallax amount={6}><Photo src="eneva/05" alt="Biodigestor HomeBiogas com funil de alimentação" fill sizes="25vw" /></Parallax></div>
+            <div className="relative aspect-square overflow-hidden rounded-3xl shadow-card"><Parallax amount={6}><Photo src="eneva/08" alt="Torneira de saída do biofertilizante" fill sizes="25vw" /></Parallax></div>
           </div>
           <div className="mt-6 rounded-3xl bg-forest p-6 text-white">
             <p className="text-sm font-bold uppercase tracking-wider text-leaf">Modelo de referência: HomeBiogas 7.0</p>

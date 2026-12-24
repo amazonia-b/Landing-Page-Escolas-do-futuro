@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Photo } from "@/components/ui/Photo";
+import { Typed } from "@/components/ui/Typed";
 import { Icon } from "@/components/ui/Icon";
 import { FilmModal } from "@/components/FilmModal";
 import { media } from "@/lib/media";
@@ -45,10 +46,9 @@ export function Hero() {
           className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] backdrop-blur">
           <span className="h-2 w-2 animate-flame rounded-full bg-flame" /> Escolas do Futuro · 2026
         </motion.p>
-        <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-4xl text-balance text-4xl font-extrabold leading-[1.03] sm:text-6xl lg:text-7xl">
-          A escola como <span className="text-leaf">laboratório vivo</span> da transformação sustentável.
-        </motion.h1>
+        <h1 className="max-w-4xl text-balance text-4xl font-extrabold leading-[1.03] sm:text-6xl lg:text-7xl">
+          <Typed pieces={[{ text: "A escola como " }, { text: "laboratório vivo", className: "text-leaf" }, { text: " da transformação sustentável." }]} />
+        </h1>
         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45, duration: 0.8 }}
           className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
           Educação, inovação e energia renovável para transformar resíduos em oportunidades de aprendizagem na Amazônia.
