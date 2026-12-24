@@ -27,3 +27,12 @@ Scripts de origem: `optimize-images.mjs`, `encode-videos.sh`, `process-brand.mjs
 ## Segurança
 CSP restritiva e demais cabeçalhos em `next.config.ts`; rota de lead com checagem de origem, validação (zod), honeypot, tempo mínimo, limite de taxa, limite de corpo e HMAC opcional no webhook. Segredos só no servidor.
 Atenção: o limite de taxa é em memória (por instância). Em produção com tráfego, use Upstash/Vercel KV.
+
+## Aviso de novo lead por e-mail
+
+Cada lead é salvo em `edf_leads` e enviado em HTML para `LEAD_NOTIFY_TO` (padrão `bellviga@amzb7.com`, aceita vários separados por vírgula).
+Configure **uma** opção: `RESEND_API_KEY` ou `SMTP_HOST/PORT/USER/PASS`, mais `LEAD_MAIL_FROM` (remetente de um domínio verificado).
+O lead só é considerado entregue se o banco OU o e-mail aceitar; todo dado do formulário é escapado no HTML.
+
+## Vídeos de depoimento
+`scripts/encode-depoimentos.sh <pasta>` converte os originais para `public/media/depoimentos/` (720p). `upload-media.mjs` envia ao bucket `edf-media`.

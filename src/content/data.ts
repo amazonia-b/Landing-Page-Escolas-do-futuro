@@ -293,6 +293,21 @@ export const REELS = [
   { id: "quadra", title: "Estudantes na quadra", edition: "Eneva" },
 ];
 
+/* Depoimentos em vídeo (Rio Preto da Eva) — uso de imagem e voz autorizado pelo cliente */
+export const DEPOIMENTOS = [
+  { id: "d01", school: "Rio Preto da Eva", title: "Depoimento 01" },
+  { id: "d02", school: "Rio Preto da Eva", title: "Depoimento 02" },
+  { id: "d03", school: "Rio Preto da Eva", title: "Depoimento 03" },
+  { id: "d04", school: "Rio Preto da Eva", title: "Depoimento 04" },
+  { id: "d05", school: "Rio Preto da Eva", title: "Depoimento 05" },
+  { id: "d07", school: "Rio Preto da Eva", title: "Depoimento 06" },
+  { id: "d08", school: "Rio Preto da Eva", title: "Depoimento 07" },
+  { id: "d09", school: "Rio Preto da Eva", title: "Depoimento 08" },
+  { id: "d10", school: "Rio Preto da Eva", title: "Depoimento 09" },
+  { id: "d11", school: "Rio Preto da Eva", title: "Depoimento 10" },
+  { id: "d12", school: "Rio Preto da Eva", title: "Depoimento 11" },
+];
+
 /* ----------------------------- Seção 14: mídia ----------------------------- */
 export const MEDIA_TOTALS = {
   total: 59, launch: 43, continuity: 16,

@@ -6,7 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Photo } from "@/components/ui/Photo";
 import { Icon } from "@/components/ui/Icon";
 import { FilmModal } from "@/components/FilmModal";
-import { GALLERY, GALLERY_FILTERS, REELS, THEME_LABEL, type Municipality, type Photo as P, type Theme } from "@/content/data";
+import { GALLERY, DEPOIMENTOS, GALLERY_FILTERS, REELS, THEME_LABEL, type Municipality, type Photo as P, type Theme } from "@/content/data";
 import { PHOTO_DIMS } from "@/content/photo-dims";
 import { media } from "@/lib/media";
 
@@ -22,6 +22,8 @@ export function Gallery() {
   const [reel, setReel] = useState<string | null>(null);
   const items = useMemo(() => GALLERY.filter((p) => (f.edition === "all" || p.edition === f.edition) && (f.theme === "all" || p.theme === f.theme) && (f.city === "all" || p.city === f.city)), [f]);
   const set = <K extends keyof F>(k: K, v: F[K]) => setF((s) => ({ ...s, [k]: v }));
+  const [dep, setDep] = useState<string | null>(null);
+  const depData = DEPOIMENTOS.find((v) => v.id === dep);
   const reelData = REELS.find((r) => r.id === reel);
 
   return (
@@ -63,7 +65,6 @@ export function Gallery() {
         <Reveal>
           <h3 className="font-display text-3xl font-bold text-forest sm:text-4xl">Em movimento</h3>
           <p className="mt-4 max-w-md text-lg text-muted">Vídeos curtos do lançamento e das atividades nas escolas. Toque para assistir com som.</p>
-          <p className="mt-4 max-w-md text-xs text-muted">Depoimentos em vídeo são publicados somente com autorização de uso de imagem e voz.</p>
         </Reveal>
         <ul className="no-scrollbar -mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-4 sm:mx-0 sm:px-0">
           {REELS.map((r) => (
@@ -80,7 +81,28 @@ export function Gallery() {
         </ul>
       </div>
 
+      <div className="mt-20">
+        <Reveal>
+          <h3 className="font-display text-3xl font-bold text-forest sm:text-4xl">Vozes de Rio Preto da Eva</h3>
+          <p className="mt-4 max-w-2xl text-lg text-muted">Depoimentos gravados durante as ações do projeto nas escolas municipais de Rio Preto da Eva.</p>
+        </Reveal>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {DEPOIMENTOS.map((v) => (
+            <li key={v.id}>
+              <button type="button" onClick={() => setDep(v.id)} className="group relative block aspect-video w-full overflow-hidden rounded-2xl bg-forest shadow-soft" aria-label={`Assistir: ${v.title}, ${v.school}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={media(`depoimentos/${v.id}.jpg`)} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                <span className="absolute inset-0 bg-gradient-to-t from-forest/90 via-forest/10" />
+                <span className="absolute left-1/2 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-forest shadow-xl transition group-hover:scale-110"><Icon name="play" size={18} /></span>
+                <span className="absolute inset-x-0 bottom-0 p-3 text-left text-xs font-semibold leading-snug text-white">{v.title} · {v.school}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
       <Lightbox items={items} index={open} onClose={() => setOpen(null)} onIndex={setOpen} />
+      {depData && <FilmModal open onClose={() => setDep(null)} src={media(`depoimentos/${depData.id}.mp4`)} poster={media(`depoimentos/${depData.id}.jpg`)} title={`${depData.title} · ${depData.school}`} />}
       {reelData && <FilmModal open onClose={() => setReel(null)} src={media(`video/reel-${reelData.id}.mp4`)} poster={media(`video/reel-${reelData.id}.jpg`)} title={`${reelData.title} · edição ${reelData.edition}`} vertical />}
     </Section>
   );

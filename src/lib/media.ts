@@ -8,6 +8,7 @@ export function media(path: string): string {
 
 export const brand = (file: string) => `/brand/${file}`;
 
-export const GUARDIOES_URL = process.env.NEXT_PUBLIC_GUARDIOES_URL || "";
-export const WHATSAPP_URL = process.env.NEXT_PUBLIC_WHATSAPP_URL || "";
+export const GUARDIOES_URL = process.env.NEXT_PUBLIC_GUARDIOES_URL || "https://guardioes-amazonia-b.vercel.app/";
+const waNumber = (process.env.NEXT_PUBLIC_WHATSAPP || "5592984225757").replace(/\D/g, "");
+export const WHATSAPP_URL = `https://wa.me/${waNumber}?text=${encodeURIComponent("Olá! Vim pela página Escolas do Futuro e gostaria de conversar sobre parceria.")}`;
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, "");

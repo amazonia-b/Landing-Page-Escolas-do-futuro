@@ -1,6 +1,7 @@
 import { createHmac } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { leadSchema } from "@/lib/lead-schema";
+import { sendLeadEmail } from "@/lib/lead-email";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -84,7 +85,9 @@ export async function POST(req: NextRequest) {
     } catch (e) { console.error("[lead] webhook error", (e as Error).name); }
   }
 
-  if (!delivered && process.env.NODE_ENV !== "production" && !sbUrl && !hook) { console.warn("[lead] sem destino configurado (modo dev): lead descartado"); return json({ ok: true }); }
+  try { delivered = (await sendLeadEmail(record)) || delivered; } catch (e) { console.error("[lead] email error", (e as Error).name); }
+
+  if (!delivered && process.env.NODE_ENV !== "production" && !sbUrl && !hook && !process.env.LEAD_MAIL_FROM) { console.warn("[lead] sem destino configurado (modo dev): lead descartado"); return json({ ok: true }); }
   if (!delivered) return json({ ok: false, error: "Não foi possível enviar agora. Tente novamente em instantes." }, 503);
   return json({ ok: true });
 }
