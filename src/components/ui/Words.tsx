@@ -1,9 +1,10 @@
 "use client";
-import { motion, useReducedMotion } from "framer-motion";
+import { useSoftReducedMotion } from "@/lib/motion";
+import { motion } from "framer-motion";
 
 /** Título que sobe palavra por palavra, com máscara e leve desfoque. O texto completo fica no aria-label. */
 export function Words({ text, className }: { text: string; className?: string }) {
-  const reduce = useReducedMotion();
+  const reduce = useSoftReducedMotion();
   if (reduce) return <span className={className}>{text}</span>;
   return (
     <span className={className} aria-label={text}>

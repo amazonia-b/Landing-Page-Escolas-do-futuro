@@ -1,11 +1,12 @@
 "use client";
-import { motion, useReducedMotion } from "framer-motion";
+import { useSoftReducedMotion } from "@/lib/motion";
+import { motion } from "framer-motion";
 
 export interface Piece { text: string; className?: string }
 
 /** Texto "digitado" letra a letra, com cursor piscando que some ao terminar. Texto completo no aria-label. */
 export function Typed({ pieces, delay = 0.3, speed = 0.032, className }: { pieces: Piece[]; delay?: number; speed?: number; className?: string }) {
-  const reduce = useReducedMotion();
+  const reduce = useSoftReducedMotion();
   const full = pieces.map((p) => p.text).join("");
   if (reduce) return <span className={className}>{pieces.map((p, i) => <span key={i} className={p.className}>{p.text}</span>)}</span>;
   let n = 0;

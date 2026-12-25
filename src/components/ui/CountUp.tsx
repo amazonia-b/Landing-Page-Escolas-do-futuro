@@ -1,5 +1,6 @@
 "use client";
-import { useInView, useReducedMotion } from "framer-motion";
+import { useSoftReducedMotion } from "@/lib/motion";
+import { useInView } from "framer-motion";
 import { useRef } from "react";
 
 const fmt = (n: number, d: number) => new Intl.NumberFormat("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
@@ -9,7 +10,7 @@ const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 export function CountUp({ value, decimals = 0, className, duration = 1.8 }: { value: number; decimals?: number; className?: string; duration?: number }) {
   const box = useRef<HTMLSpanElement>(null);
   const inView = useInView(box, { once: true, margin: "-10% 0px" });
-  const reduce = useReducedMotion();
+  const reduce = useSoftReducedMotion();
   const text = fmt(value, decimals);
   const chars = text.split("");
   const go = inView || reduce;
