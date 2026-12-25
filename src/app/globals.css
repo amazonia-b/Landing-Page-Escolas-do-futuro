@@ -55,7 +55,7 @@ p { text-wrap: pretty; }
   background-image: repeating-linear-gradient(135deg, rgb(255 178 36 / .55) 0 6px, rgb(255 178 36 / .15) 6px 12px);
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (pointer: fine) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

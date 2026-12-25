@@ -1,6 +1,7 @@
 "use client";
+import { useSoftReducedMotion } from "@/lib/motion";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Photo } from "@/components/ui/Photo";
 import { Typed } from "@/components/ui/Typed";
 import { Icon } from "@/components/ui/Icon";
@@ -16,7 +17,7 @@ const SLIDES = [
 ];
 
 export function Hero() {
-  const reduce = useReducedMotion();
+  const reduce = useSoftReducedMotion();
   const [i, setI] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [film, setFilm] = useState(false);

@@ -1,6 +1,7 @@
 "use client";
+import { useSoftReducedMotion } from "@/lib/motion";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Section, Heading, ExtLink } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Photo } from "@/components/ui/Photo";
@@ -61,7 +62,7 @@ function Scheme({ step }: { step: number }) {
 }
 
 export function Biodigester() {
-  const reduce = useReducedMotion();
+  const reduce = useSoftReducedMotion();
   const [step, setStep] = useState(0);
   const [auto, setAuto] = useState(true);
 
