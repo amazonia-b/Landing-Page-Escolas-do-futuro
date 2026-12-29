@@ -59,7 +59,7 @@ export function Hero() {
           <a href="#parceiro" className="rounded-full border border-white/40 bg-white/10 px-7 py-4 font-semibold backdrop-blur transition hover:bg-white hover:text-forest">Seja parceiro</a>
           <button type="button" onClick={() => setFilm(true)} className="group inline-flex items-center gap-3 rounded-full px-3 py-2 font-semibold text-white/90 hover:text-white">
             <span className="grid h-12 w-12 place-items-center rounded-full bg-white/15 ring-1 ring-white/40 backdrop-blur transition group-hover:scale-110 group-hover:bg-white group-hover:text-forest"><Icon name="play" size={18} /></span>
-            Assistir ao filme
+            Assista ao vídeo
           </button>
         </motion.div>
 

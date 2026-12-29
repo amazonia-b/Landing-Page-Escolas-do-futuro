@@ -40,9 +40,9 @@ export function LivingLab() {
             <span className="rounded-full border border-dashed border-forest/40 px-6 py-3.5 text-sm font-semibold text-forest/70">Site dos Guardiões da Amazônia · em breve</span>
           )}
         </div>
-        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-14 flex flex-wrap justify-center gap-5">
           {EDU_TOPICS.map((t, i) => (
-            <Reveal as="li" key={t.title} delay={(i % 3) * 0.08}>
+            <Reveal as="li" key={t.title} delay={(i % 3) * 0.08} className="w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)]">
               <article className="group relative aspect-[4/5] overflow-hidden rounded-3xl bg-forest shadow-card">
                 <Photo src={t.photo} alt={t.alt} fill sizes="(min-width:1024px) 33vw, 50vw" className="transition duration-700 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/30 to-transparent" />
@@ -58,10 +58,6 @@ export function LivingLab() {
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <div>
             <Heading dark eyebrow="Formação e acompanhamento" title="O legado começa com quem mantém a transformação viva." lead="Educadores, gestores e equipes das cozinhas escolares são essenciais para integrar a tecnologia à rotina e multiplicar conhecimentos." />
-            <Reveal delay={0.1} className="mt-10 flex items-baseline gap-4">
-              <span className="font-display text-7xl font-extrabold text-leaf sm:text-8xl">55</span>
-              <span className="max-w-[14rem] text-lg font-semibold leading-snug text-white/90">pessoas capacitadas para operação na edição Eneva</span>
-            </Reveal>
             <Reveal delay={0.15}><ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {FOLLOWUP.map((f) => <li key={f} className="flex items-start gap-3 text-white/85"><span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-leaf text-forest"><Icon name="check" size={14} strokeWidth={3} /></span>{f}</li>)}
             </ul></Reveal>

@@ -67,10 +67,12 @@ export function Partner() {
             <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden"><label>Não preencha<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
             <label className="mt-5 flex items-start gap-3 text-sm text-muted"><input name="consent" type="checkbox" required className="mt-1 h-5 w-5 shrink-0 accent-forest" />
               <span>Concordo com o uso dos meus dados para contato comercial, conforme a <a href="/privacidade" className="font-semibold text-forest underline">Política de Privacidade</a>.</span></label>
-            <button type="submit" disabled={state === "sending"} className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest px-7 py-4 text-base font-bold text-white transition hover:bg-forest-3 disabled:opacity-60 sm:w-auto">
-              {state === "sending" ? "Enviando…" : "Quero ser parceiro"} <Icon name="arrow" size={18} />
-            </button>
-            <button type="button" onClick={() => { const s = formRef.current?.elements.namedItem("interest") as HTMLSelectElement | null; if (s) s.value = "Solicitar apresentação institucional"; formRef.current?.requestSubmit(); }} className="mt-3 w-full rounded-full border-2 border-forest/20 px-7 py-3.5 text-sm font-bold text-forest hover:bg-mint sm:ml-3 sm:mt-6 sm:w-auto">Solicitar apresentação institucional</button>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button type="submit" disabled={state === "sending"} className="inline-flex min-h-14 flex-[1_1_16rem] items-center justify-center gap-2 rounded-full border-2 border-forest bg-forest px-6 py-3 text-center text-sm font-bold text-white transition hover:bg-forest-3 disabled:opacity-60">
+                {state === "sending" ? "Enviando…" : "Quero ser parceiro"} <Icon name="arrow" size={18} />
+              </button>
+              <button type="button" onClick={() => { const s = formRef.current?.elements.namedItem("interest") as HTMLSelectElement | null; if (s) s.value = "Solicitar apresentação institucional"; formRef.current?.requestSubmit(); }} className="inline-flex min-h-14 flex-[1_1_16rem] items-center justify-center rounded-full border-2 border-forest/20 px-6 py-3 text-center text-sm font-bold text-forest transition hover:bg-mint">Solicitar apresentação institucional</button>
+            </div>
             <div id="form-status" role="status" aria-live="polite" className="mt-4 min-h-6 text-sm">
               {state === "ok" && <p className="flex items-center gap-2 rounded-2xl bg-mint px-4 py-3 font-semibold text-forest-2"><Icon name="check" size={18} />Recebemos seu contato. Obrigado!</p>}
               {state === "error" && <p className="rounded-2xl bg-red-50 px-4 py-3 font-semibold text-red-700">{msg}</p>}

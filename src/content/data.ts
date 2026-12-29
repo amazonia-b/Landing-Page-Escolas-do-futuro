@@ -79,7 +79,7 @@ export const METRICS: Record<DashView, Metric[]> = {
     { id: "inst", group: "instalacao", label: "Biodigestores instalados (Eneva)", value: 9, note: "9 instalações em 9 escolas", updated: UPD },
     { id: "lanc", group: "instalacao", label: "Escolas com lançamento realizado (Eneva)", value: 5, updated: UPD },
     { id: "mun", group: "educacao", label: "Municípios no recorte educacional", value: 4, note: "Manaus, Rio Preto da Eva, Itapiranga e Silves", updated: UPD },
-    { id: "cap", group: "educacao", label: "Pessoas capacitadas para operação (Eneva)", value: 55, updated: UPD },
+    { id: "cap", group: "educacao", label: "Pessoas capacitadas pelo projeto", value: 55, updated: UPD },
     { id: "res", group: "ambiental", tone: "env", label: "Resíduos tratados (Eneva)", value: 98.5, decimals: 1, unit: "kg", updated: UPD_ENV },
     { id: "bio", group: "ambiental", tone: "env", label: "Biofertilizante (Eneva)", value: 202, unit: "L", updated: UPD_ENV },
     { id: "co2", group: "ambiental", tone: "env", label: "CO₂ evitados (Eneva)", value: 49.3, decimals: 1, unit: "kg", updated: UPD_ENV },
@@ -89,7 +89,7 @@ export const METRICS: Record<DashView, Metric[]> = {
     { id: "inst", group: "instalacao", label: "Biodigestores instalados (Eneva)", value: 9, note: "9 instalações em 9 escolas", updated: UPD },
     { id: "lanc", group: "instalacao", label: "Escolas com lançamento realizado (Eneva)", value: 5, updated: UPD },
     { id: "mun", group: "educacao", label: "Municípios no recorte educacional", value: 4, note: "Manaus, Rio Preto da Eva, Itapiranga e Silves", updated: UPD },
-    { id: "cap", group: "educacao", label: "Pessoas capacitadas para operação (Eneva)", value: 55, updated: UPD },
+    { id: "cap", group: "educacao", label: "Pessoas capacitadas pelo projeto", value: 55, updated: UPD },
     { id: "res", group: "ambiental", tone: "env", label: "Resíduos tratados (Eneva)", value: 98.5, decimals: 1, unit: "kg", updated: UPD_ENV },
     { id: "bio", group: "ambiental", tone: "env", label: "Biofertilizante (Eneva)", value: 202, unit: "L", updated: UPD_ENV },
     { id: "co2", group: "ambiental", tone: "env", label: "CO₂ evitados (Eneva)", value: 49.3, decimals: 1, unit: "kg", updated: UPD_ENV },
@@ -99,7 +99,7 @@ export const METRICS: Record<DashView, Metric[]> = {
     { id: "inst", group: "instalacao", label: "Biodigestores instalados", value: 9, note: "9 instalações em 9 escolas em 2026", updated: UPD },
     { id: "lanc", group: "instalacao", label: "Escolas com lançamento realizado", value: 5, updated: UPD },
     { id: "mun", group: "educacao", label: "Municípios no recorte educacional", value: 4, updated: UPD },
-    { id: "cap", group: "educacao", label: "Pessoas capacitadas para operação", value: 55, updated: UPD },
+    { id: "cap", group: "educacao", label: "Pessoas capacitadas pelo projeto", value: 55, updated: UPD },
     { id: "res", group: "ambiental", tone: "env", label: "Resíduos tratados", value: 98.5, decimals: 1, unit: "kg", updated: UPD_ENV },
     { id: "bio", group: "ambiental", tone: "env", label: "Biofertilizante", value: 202, unit: "L", updated: UPD_ENV },
     { id: "co2", group: "ambiental", tone: "env", label: "CO₂ evitados", value: 49.3, decimals: 1, unit: "kg", updated: UPD_ENV },
@@ -134,7 +134,7 @@ export const CITIES: { key: CityKey; name: string; text: string }[] = [
 export const TIMELINE = [
   { year: "2026", status: "registrado", title: "Eneva: da capital ao interior", text: "Implantação inicial na EE Cid Cabral da Silva, em Manaus, seguida de ações em Rio Preto da Eva, Itapiranga e Silves." },
   { year: "2026", status: "registrado", title: "Nova Era: cultura amazônica", text: "Ações educativas em Manaus, com valorização da cultura amazônica e da Gramática Kambeba." },
-  { year: "2027", status: "planejado", title: "Expansão para novas escolas", text: "55 escolas previstas, em diálogo com redes de ensino e empresas parceiras." },
+  { year: "2027", status: "planejado", title: "Expansão para novas escolas", text: "57 escolas previstas, em diálogo com redes de ensino e empresas parceiras." },
 ];
 
 /* ----------------------------- Seção 07: biodigestor ----------------------------- */
@@ -183,7 +183,6 @@ export const EDU_TOPICS = [
   { title: "Compostagem e bioeconomia", text: "Do resíduo da merenda ao nutriente: ciência com a mão na massa.", photo: "eneva/18", alt: "Oficina de compostagem e bioeconomia com estudantes" },
   { title: "Artesanato circular", text: "Reaproveitar materiais para criar, com identidade amazônica.", photo: "municipios/silves/02", alt: "Peças de artesanato circular expostas sobre uma mesa" },
   { title: "Alimentação consciente", text: "Cuidar do que sobra no prato e do que chega à mesa.", photo: "municipios/itapiranga/01", alt: "Merendeira separa resíduos orgânicos na cozinha escolar" },
-  { title: "Teatro e atenção plena", text: "Experiências que conectam corpo, emoção e cuidado com o território.", photo: "municipios/silves/03", alt: "Crianças em atividade com facilitadora no pátio da escola" },
   { title: "Visitas guiadas", text: "Conhecer o equipamento por dentro, com adultos capacitados.", photo: "eneva/25", alt: "Estudantes e facilitador posam em frente aos painéis do projeto" },
 ];
 
@@ -319,12 +318,11 @@ export const DEPOIMENTOS = [
   { id: "d03", school: "Rio Preto da Eva", title: "Depoimento 03" },
   { id: "d04", school: "Rio Preto da Eva", title: "Depoimento 04" },
   { id: "d05", school: "Rio Preto da Eva", title: "Depoimento 05" },
-  { id: "d07", school: "Rio Preto da Eva", title: "Depoimento 06" },
-  { id: "d08", school: "Rio Preto da Eva", title: "Depoimento 07" },
-  { id: "d09", school: "Rio Preto da Eva", title: "Depoimento 08" },
-  { id: "d10", school: "Rio Preto da Eva", title: "Depoimento 09" },
-  { id: "d11", school: "Rio Preto da Eva", title: "Depoimento 10" },
-  { id: "d12", school: "Rio Preto da Eva", title: "Depoimento 11" },
+  { id: "d08", school: "Rio Preto da Eva", title: "Depoimento 06" },
+  { id: "d09", school: "Rio Preto da Eva", title: "Depoimento 07" },
+  { id: "d10", school: "Rio Preto da Eva", title: "Depoimento 08" },
+  { id: "d11", school: "Rio Preto da Eva", title: "Depoimento 09" },
+  { id: "d12", school: "Rio Preto da Eva", title: "Depoimento 10" },
 ];
 
 /* ----------------------------- Seção 14: mídia ----------------------------- */
@@ -365,6 +363,13 @@ export const ODS = [
   { n: 13, label: "Ação climática", color: "#407F46" },
 ];
 
+/** Os 17 ODS; os de ODS (acima) são os ligados ao projeto. */
+export const ODS_ALL = [
+  "Erradicação da pobreza", "Fome zero e agricultura sustentável", "Saúde e bem-estar", "Educação de qualidade", "Igualdade de gênero", "Água potável e saneamento",
+  "Energia limpa e acessível", "Trabalho decente e crescimento econômico", "Indústria, inovação e infraestrutura", "Redução das desigualdades", "Cidades e comunidades sustentáveis", "Consumo e produção responsáveis",
+  "Ação contra a mudança global do clima", "Vida na água", "Vida terrestre", "Paz, justiça e instituições eficazes", "Parcerias e meios de implementação",
+];
+
 export const REFS = [
   { name: "UNESCO — EDS 2030", use: "Formação docente e aprendizagem prática", href: "https://www.unesco.org/en/articles/education-sustainable-development-roadmap" },
   { name: "UNESCO — Greening Education Partnership", use: "Sustentabilidade na infraestrutura e rotina escolar", href: "https://www.unesco.org/en/articles/green-school-quality-standard-greening-every-learning-environment" },
@@ -373,12 +378,22 @@ export const REFS = [
 ];
 
 /* ----------------------------- Seção 16/17: expansão e visão ----------------------------- */
-export const EXPANSION_2027 = [
+/** Logo em public/brand/parceiros/. Sem arquivo, o nome aparece escrito. */
+export const PARTNERS: { name: string; logo?: string }[] = [
+  { name: "Eneva", logo: "/brand/parceiros/eneva.webp" },
+  { name: "Nova Era", logo: "/brand/parceiros/nova-era.webp" },
+  { name: "Vetanco", logo: "/brand/parceiros/vetanco.webp" },
+  { name: "Incopostes", logo: "/brand/parceiros/incopostes.webp" },
+];
+
+export const EXPANSION_2027: { name: string; schools?: number }[] = [
   { name: "Eneva", schools: 25 },
   { name: "Google", schools: 9 },
   { name: "TAG", schools: 14 },
   { name: "Siemens", schools: 6 },
   { name: "Nova Era", schools: 1 },
+  { name: "INNOVA", schools: 1 },
+  { name: "TKE", schools: 1 },
 ];
 export const EXPANSION_BLOCKS = [
   { title: "Implantação", text: "Instalação de tecnologias ambientais nas escolas selecionadas.", icon: "wrench" },

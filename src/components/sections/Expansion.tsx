@@ -6,10 +6,10 @@ import { CountUp } from "@/components/ui/CountUp";
 import { Icon } from "@/components/ui/Icon";
 import { EXPANSION_2027, EXPANSION_BLOCKS, VISION_2030 } from "@/content/data";
 
-const TOTAL = EXPANSION_2027.reduce((a, b) => a + b.schools, 0);
+const TOTAL = EXPANSION_2027.reduce((a, b) => a + (b.schools ?? 0), 0);
 
 export function Expansion() {
-  const max = Math.max(...EXPANSION_2027.map((e) => e.schools));
+  const max = Math.max(...EXPANSION_2027.map((e) => e.schools ?? 0));
   const pct = (VISION_2030.biodigesters.current / VISION_2030.biodigesters.goal) * 100;
   return (
     <>
@@ -21,8 +21,8 @@ export function Expansion() {
             <ul className="mt-8 space-y-4">
               {EXPANSION_2027.map((e, i) => (
                 <li key={e.name}>
-                  <div className="mb-1.5 flex justify-between text-sm font-semibold text-forest"><span>{e.name}</span><span>{e.schools} escolas</span></div>
-                  <div className="h-3.5 overflow-hidden rounded-full bg-mint-2"><motion.div initial={{ width: 0 }} whileInView={{ width: `${(e.schools / max) * 100}%` }} viewport={{ once: true }} transition={{ duration: 1.1, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }} className="hatch h-full rounded-full border border-flame" /></div>
+                  <div className="mb-1.5 flex justify-between text-sm font-semibold text-forest"><span>{e.name}</span><span className={e.schools ? "" : "text-muted"}>{e.schools ? `${e.schools} ${e.schools === 1 ? "escola" : "escolas"}` : "a definir"}</span></div>
+                  <div className="h-3.5 overflow-hidden rounded-full bg-mint-2"><motion.div initial={{ width: 0 }} whileInView={{ width: `${((e.schools ?? 0) / max) * 100}%` }} viewport={{ once: true }} transition={{ duration: 1.1, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }} className={`hatch h-full rounded-full ${e.schools ? "border border-flame" : ""}`} /></div>
                 </li>
               ))}
             </ul>

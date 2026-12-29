@@ -1,8 +1,7 @@
 import { Section, Heading } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Photo } from "@/components/ui/Photo";
-import { EDITIONS } from "@/content/data";
-import { brand } from "@/lib/media";
+import { EDITIONS, PARTNERS } from "@/content/data";
 
 export function Editions() {
   return (
@@ -28,9 +27,20 @@ export function Editions() {
           </Reveal>
         ))}
       </div>
-      <Reveal className="mt-12 rounded-3xl border border-forest/10 bg-cream p-4 sm:p-6">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={brand("regua-marcas.webp")} alt="Régua de marcas: Lei de Incentivo à Reciclagem; patrocínio Eneva; apoio Amazônia B e IEL; realização Instituto Ecoleta; Ministério do Meio Ambiente e Mudança do Clima; Governo do Brasil" width={1800} height={176} loading="lazy" className="h-auto w-full" />
+      <Reveal className="mt-12 rounded-3xl border border-forest/10 bg-cream p-6 text-center sm:p-8">
+        <h3 className="font-display text-lg font-bold uppercase tracking-wider text-forest">Conheça os parceiros do projeto</h3>
+        <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+          {PARTNERS.map((p) => (
+            <li key={p.name} className="grid h-28 place-items-center rounded-2xl bg-white px-4 shadow-card">
+              {p.logo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={p.logo} alt={p.name} loading="lazy" className={`w-auto max-w-full object-contain ${p.name === "Eneva" ? "max-h-14" : "max-h-20"}`} />
+              ) : (
+                <span className="font-display text-xl font-extrabold text-forest">{p.name}</span>
+              )}
+            </li>
+          ))}
+        </ul>
       </Reveal>
     </Section>
   );

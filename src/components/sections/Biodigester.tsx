@@ -26,7 +26,7 @@ export function Biodigester() {
         <Reveal delay={0.1}>
           <div className="rounded-3xl bg-forest p-6 text-white">
             <p className="text-sm font-bold uppercase tracking-wider text-leaf">Modelo de referência: HomeBiogas 7.0</p>
-            <p className="mt-2 leading-relaxed text-white/85">Capacidade nominal de até <strong>10 kg/dia</strong> de resíduos orgânicos, segundo a documentação do projeto. O funcionamento depende de ativação, alimentação adequada, manutenção e condições de operação.</p>
+            <p className="mt-2 leading-relaxed text-white/85">Capacidade total de até <strong>10 kg/dia</strong> de resíduos orgânicos, segundo a documentação do projeto. O funcionamento depende de ativação, alimentação adequada, manutenção e condições de operação.</p>
             <p className="mt-3 flex items-start gap-2 text-sm text-flame"><Icon name="shield" size={18} className="mt-0.5 shrink-0" /> Operação por adultos capacitados.</p>
             <div className="mt-5 flex flex-wrap gap-2">
               {FABRICANTE_DOCS.map((d) => <ExtLink key={d.href} href={d.href} className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-4 py-2 text-xs font-semibold hover:bg-white hover:text-forest">{d.label} <Icon name="ext" size={13} /></ExtLink>)}
