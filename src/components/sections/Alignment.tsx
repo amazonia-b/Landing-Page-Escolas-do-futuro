@@ -1,22 +1,14 @@
 import { Section, Heading, ExtLink } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Icon } from "@/components/ui/Icon";
-import { ODS, REFS } from "@/content/data";
+import { REFS } from "@/content/data";
+import { OdsGrid } from "./OdsGrid";
 
 export function Alignment() {
   return (
     <Section tone="white">
       <Heading eyebrow="Impacto local, compromisso global" title="Da escola para o território. Do território para o mundo." />
-      <ul className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-5">
-        {ODS.map((o, i) => (
-          <Reveal as="li" key={o.n} delay={i * 0.07}>
-            <div className="flex h-full flex-col justify-between rounded-2xl p-5 text-white shadow-card transition hover:-translate-y-1" style={{ background: o.color }}>
-              <span className="font-display text-5xl font-extrabold leading-none">{o.n}</span>
-              <span className="mt-6 text-sm font-bold leading-tight"><span className="sr-only">ODS {o.n} — </span>{o.label}</span>
-            </div>
-          </Reveal>
-        ))}
-      </ul>
+      <OdsGrid />
       <Reveal delay={0.1} className="mt-12 overflow-hidden rounded-3xl border border-forest/10">
         <table className="w-full text-left text-sm">
           <caption className="sr-only">Referências estratégicas e aplicação conceitual</caption>

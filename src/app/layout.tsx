@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Inter, Sora } from "next/font/google";
 import "./globals.css";
 
@@ -8,6 +9,9 @@ const sora = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap"
 const site = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
 const title = "Escolas do Futuro | A escola como laboratório vivo da transformação sustentável";
 const description = "Educação, inovação e energia renovável para transformar resíduos em oportunidades de aprendizagem na Amazônia. Biodigestores em escolas públicas, resultados 2026 e expansão 2027.";
+
+/** Ao recarregar, a página volta ao topo (mesmo com #secao no endereço). Links diretos para uma seção continuam funcionando. */
+const TOP_ON_RELOAD = `(function(){history.scrollRestoration="manual";var n=performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload")return;if(location.hash)history.replaceState(history.state,"",location.pathname+location.search);var top=function(){window.scrollTo({top:0,left:0,behavior:"instant"})};top();addEventListener("load",top,{once:true})})()`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
@@ -22,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={`${inter.variable} ${sora.variable}`}>
       <body>
+        <Script id="topo-ao-recarregar" strategy="beforeInteractive">{TOP_ON_RELOAD}</Script>
         <a href="#sobre" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-flame focus:px-5 focus:py-3 focus:font-bold focus:text-forest">Pular para o conteúdo</a>
         {children}
       </body>
