@@ -47,7 +47,8 @@ export function Expansion() {
             <div className="mt-6"><div className="flex justify-between text-xs font-semibold text-white/75"><span>Registrado em 2026: {VISION_2030.biodigesters.current}</span><span>Meta: {VISION_2030.biodigesters.goal}</span></div>
               <div className="mt-2 h-3 overflow-hidden rounded-full bg-white/15"><motion.div initial={{ width: 0 }} whileInView={{ width: `${pct}%` }} viewport={{ once: true }} transition={{ duration: 1.2 }} className="h-full rounded-full bg-leaf" /></div></div>
           </Reveal>
-          <Reveal delay={0.1} className="hatch rounded-3xl border-2 border-dashed border-flame p-8 text-forest">
+          <Reveal delay={0.1} className="overflow-hidden rounded-3xl border-2 border-dashed border-flame bg-[#fff6e0] p-8 text-forest">
+            <div aria-hidden="true" className="hatch -mx-8 -mt-8 mb-6 h-3" />
             <span className="rounded-full bg-forest px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-flame">Potencial teórico · não realizado</span>
             <p className="mt-4 font-display text-7xl font-extrabold"><CountUp value={VISION_2030.tons} /><span className="text-3xl"> t/ano</span></p>
             <p className="mt-2 text-lg font-bold">em capacidade plena</p>

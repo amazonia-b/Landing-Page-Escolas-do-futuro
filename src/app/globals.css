@@ -59,3 +59,15 @@ p { text-wrap: pretty; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Laboratório do biodigestor */
+.bio-flow { stroke-dasharray: 10 14; animation: bio-flow .7s linear infinite; }
+.bio-swim { animation: bio-swim 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.bio-rise { animation: bio-rise 2.6s ease-in infinite; }
+.bio-flick { animation: bio-flick .45s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+.bio-ping { animation: bio-ping 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes bio-flow { to { stroke-dashoffset: -24; } }
+@keyframes bio-swim { 0%, 100% { transform: translate(0, 0) rotate(-14deg); } 33% { transform: translate(18px, -10px) rotate(20deg); } 66% { transform: translate(-12px, 8px) rotate(-30deg); } }
+@keyframes bio-rise { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-110px); opacity: 0; } }
+@keyframes bio-flick { to { transform: scale(.9, 1.14); } }
+@keyframes bio-ping { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; } }
