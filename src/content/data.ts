@@ -75,24 +75,24 @@ const UPD_ENV = "nov/2026";
 
 export const METRICS: Record<DashView, Metric[]> = {
   acumulado: [
-    { id: "part", group: "educacao", label: "Participações em oficinas", value: 2326, note: "1.900 Eneva + 426 Nova Era. Não necessariamente pessoas únicas.", updated: UPD },
-    { id: "inst", group: "instalacao", label: "Biodigestores instalados (Eneva)", value: 9, note: "9 instalações em 9 escolas", updated: UPD },
-    { id: "lanc", group: "instalacao", label: "Escolas com lançamento realizado (Eneva)", value: 5, updated: UPD },
+    { id: "part", group: "educacao", label: "Participações em oficinas", value: 2326, note: "Não necessariamente pessoas únicas.", updated: UPD },
+    { id: "inst", group: "instalacao", label: "Biodigestores instalados", value: 9, note: "9 instalações em 9 escolas", updated: UPD },
+    { id: "lanc", group: "instalacao", label: "Escolas com lançamento realizado", value: 5, updated: UPD },
     { id: "mun", group: "educacao", label: "Municípios no recorte educacional", value: 4, note: "Manaus, Rio Preto da Eva, Itapiranga e Silves", updated: UPD },
     { id: "cap", group: "educacao", label: "Pessoas capacitadas pelo projeto", value: 55, updated: UPD },
-    { id: "res", group: "ambiental", tone: "env", label: "Resíduos tratados (Eneva)", value: 98.5, decimals: 1, unit: "kg", updated: UPD_ENV },
-    { id: "bio", group: "ambiental", tone: "env", label: "Biofertilizante (Eneva)", value: 202, unit: "L", updated: UPD_ENV },
-    { id: "co2", group: "ambiental", tone: "env", label: "CO₂ evitados (Eneva)", value: 49.3, decimals: 1, unit: "kg", updated: UPD_ENV },
+    { id: "res", group: "ambiental", tone: "env", label: "Resíduos tratados", value: 98.5, decimals: 1, unit: "kg", updated: UPD_ENV },
+    { id: "bio", group: "ambiental", tone: "env", label: "Biofertilizante", value: 202, unit: "L", updated: UPD_ENV },
+    { id: "co2", group: "ambiental", tone: "env", label: "CO₂ evitados", value: 49.3, decimals: 1, unit: "kg", updated: UPD_ENV },
   ],
   "2026": [
-    { id: "part", group: "educacao", label: "Participações em oficinas", value: 2326, note: "1.900 Eneva + 426 Nova Era. Não necessariamente pessoas únicas.", updated: UPD },
-    { id: "inst", group: "instalacao", label: "Biodigestores instalados (Eneva)", value: 9, note: "9 instalações em 9 escolas", updated: UPD },
-    { id: "lanc", group: "instalacao", label: "Escolas com lançamento realizado (Eneva)", value: 5, updated: UPD },
+    { id: "part", group: "educacao", label: "Participações em oficinas", value: 2326, note: "Não necessariamente pessoas únicas.", updated: UPD },
+    { id: "inst", group: "instalacao", label: "Biodigestores instalados", value: 9, note: "9 instalações em 9 escolas", updated: UPD },
+    { id: "lanc", group: "instalacao", label: "Escolas com lançamento realizado", value: 5, updated: UPD },
     { id: "mun", group: "educacao", label: "Municípios no recorte educacional", value: 4, note: "Manaus, Rio Preto da Eva, Itapiranga e Silves", updated: UPD },
     { id: "cap", group: "educacao", label: "Pessoas capacitadas pelo projeto", value: 55, updated: UPD },
-    { id: "res", group: "ambiental", tone: "env", label: "Resíduos tratados (Eneva)", value: 98.5, decimals: 1, unit: "kg", updated: UPD_ENV },
-    { id: "bio", group: "ambiental", tone: "env", label: "Biofertilizante (Eneva)", value: 202, unit: "L", updated: UPD_ENV },
-    { id: "co2", group: "ambiental", tone: "env", label: "CO₂ evitados (Eneva)", value: 49.3, decimals: 1, unit: "kg", updated: UPD_ENV },
+    { id: "res", group: "ambiental", tone: "env", label: "Resíduos tratados", value: 98.5, decimals: 1, unit: "kg", updated: UPD_ENV },
+    { id: "bio", group: "ambiental", tone: "env", label: "Biofertilizante", value: 202, unit: "L", updated: UPD_ENV },
+    { id: "co2", group: "ambiental", tone: "env", label: "CO₂ evitados", value: 49.3, decimals: 1, unit: "kg", updated: UPD_ENV },
   ],
   eneva: [
     { id: "part", group: "educacao", label: "Participações em oficinas", value: 1900, note: "Não necessariamente pessoas únicas.", updated: UPD },
@@ -113,13 +113,12 @@ export const METRICS: Record<DashView, Metric[]> = {
 };
 
 export const ENEVA_GOAL = { installed: 9, goal: 27, remaining: 18, updated: UPD };
-export const INDIRECT_AUDIENCE = { value: 2956, label: "alunos potencialmente beneficiados indiretamente (público institucional de referência da Eneva)", note: "Indicador separado: não soma ao atendimento direto." };
+export const INDIRECT_AUDIENCE = { value: 2956, label: "alunos potencialmente beneficiados indiretamente (público institucional de referência)", note: "Indicador separado: não soma ao atendimento direto." };
 
+// Página geral do projeto: sem filtros por patrocinador. Os totais somam todos os parceiros.
 export const DASH_FILTERS: { key: DashView; label: string }[] = [
   { key: "acumulado", label: "Acumulado" },
   { key: "2026", label: "2026" },
-  { key: "eneva", label: "Eneva" },
-  { key: "novaera", label: "Nova Era" },
 ];
 
 /* ----------------------------- Seção 06: território ----------------------------- */

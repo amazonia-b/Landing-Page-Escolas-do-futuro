@@ -71,10 +71,10 @@ export function Dashboard({ metrics = METRICS }: { metrics?: Record<DashView, Me
               <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
                 <div className="rounded-3xl bg-white p-7 shadow-card">
                   <div className="flex flex-wrap items-end justify-between gap-3">
-                    <h3 className="font-display text-xl font-bold text-forest">Edição Eneva: meta de {ENEVA_GOAL.goal} biodigestores</h3>
+                    <h3 className="font-display text-xl font-bold text-forest">Meta de {ENEVA_GOAL.goal} biodigestores</h3>
                     <p className="text-sm font-semibold text-forest-3">{ENEVA_GOAL.installed} instalados · {ENEVA_GOAL.remaining} a instalar</p>
                   </div>
-                  <div className="mt-5 h-5 overflow-hidden rounded-full bg-mint-2" role="progressbar" aria-valuemin={0} aria-valuemax={ENEVA_GOAL.goal} aria-valuenow={ENEVA_GOAL.installed} aria-label="Biodigestores instalados em relação à meta da edição Eneva">
+                  <div className="mt-5 h-5 overflow-hidden rounded-full bg-mint-2" role="progressbar" aria-valuemin={0} aria-valuemax={ENEVA_GOAL.goal} aria-valuenow={ENEVA_GOAL.installed} aria-label="Biodigestores instalados em relação à meta">
                     <motion.div initial={{ width: 0 }} whileInView={{ width: `${pct}%` }} viewport={{ once: true }} transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }} className="h-full rounded-full bg-gradient-to-r from-leaf to-leaf-2" />
                   </div>
                   <p className="mt-3 text-xs text-muted">A meta de 27 inclui os 9 já instalados em 2026 e os 18 restantes. Atualizado em {ENEVA_GOAL.updated}.</p>
